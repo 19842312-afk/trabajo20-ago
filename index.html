@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>felizon | Peluquería</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8fb;
+            color: #333;
+        }
+
+        /* NAVEGACIÓN */
+        header {
+            background: #1f1f1f;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            color: #e8a7bd;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e8a7bd;
+        }
+
+        /* INICIO */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+                url("https://static.vecteezy.com/system/resources/previews/025/502/470/non_2x/brbershop-logo-with-two-razors-and-poles-blue-circle-shape-format-free-vector.jpg");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e8a7bd;
+            color: #1f1f1f;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 80px 8%;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .titulo h2 {
+            font-size: 38px;
+            color: #1f1f1f;
+        }
+
+        .titulo p {
+            margin-top: 10px;
+            color: #777;
+        }
+
+        /* SERVICIOS */
+        .servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .servicio {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+            transition: .3s;
+        }
+
+        .servicio:hover {
+            transform: translateY(-8px);
+        }
+
+        .servicio .icono {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .servicio h3 {
+            margin-bottom: 10px;
+        }
+
+        .precio {
+            color: #d17b9a;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* NOSOTROS */
+        .nosotros {
+            background: #f5e5eb;
+        }
+
+        .nosotros-contenido {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* GALERÍA */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: .3s;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.03);
+        }
+
+        /* CONTACTO */
+        .contacto {
+            background: #1f1f1f;
+            color: white;
+            text-align: center;
+        }
+
+        .contacto h2 {
+            color: #e8a7bd;
+        }
+
+        .contacto p {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENÚ -->
+    <header>
+        <div class="logo">Felizon</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+
+    <!-- INICIO -->
+    <section class="hero" id="inicio">
+        <div>
+            <h1>Felizon</h1>
+
+            <p>
+                Belleza, estilo y confianza en un solo lugar.
+            </p>
+
+            <a href="#contacto" class="btn">
+                Reservar una tu cita
+            </a>
+        </div>
+    </section>
+
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+
+        <div class="titulo">
+            <h2>Nuestros Servicios</h2>
+            <p>Todo lo que necesitas para lucir increíble</p>
+        </div>
+
+        <div class="servicios">
+
+            <div class="servicio">
+                <div class="icono"></div>
+                <h3>Corte de Cabello</h3>
+                <p>Cortes modernos y diseños.</p>
+                <div class="precio">$10</div>
+            </div>
+
+            <div class="servicio">
+                <div class="icono"></div>
+                <h3>corte clasicos</h3>
+                <p>corte con tijeras .</p>
+                <div class="precio">$5</div>
+            </div>
+
+            <div class="servicio">
+                <div class="icono"></div>
+                <h3>mechas plantinadas</h3>
+                <p>Colores y estilos para renovar tu look.</p>
+                <div class="precio">$30</div>
+            </div>
+
+            <div class="servicio">
+                <div class="icono"></div>
+                <h3>perfilado de barba</h3>
+                <p>Cuidado y estilo para tu barba.</p>
+                <div class="precio">$5</div>
+            </div>
+            
+            <div class="servicio">
+                <div class="icono"></div>
+                <h3>cejas </h3>
+                <p>limpieza de cejas.</p>
+                <div class="precio">$3</div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+
+        <div class="titulo">
+            <h2>Sobre Nosotros</h2>
+        </div>
+
+        <div class="nosotros-contenido">
+
+            <p>
+                En Felizon nos apasiona ayudarte
+                a encontrar tu propio estilo. Contamos con profesionales
+                preparados para ofrecerte una experiencia agradable,
+                moderna y personalizada.
+            </p>
+
+            <br>
+
+            <p>
+                Nuestro objetivo es que salgas de nuestro salón
+                sintiéndote más bello  y segura de ti mismo.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALERÍA -->
+    <section id="galeria">
+
+        <div class="titulo">
+            <h2>Nuestros cortes</h2>
+            <p>lo que ofrecemos</p>
+        </div>
+
+        <div class="galeria">
+
+            <img src="./imagenes/WhatsApp Image 2026-08-20 at 10.46.53 AM.jpeg" alt="corte de hombre">
+
+            <img src="./imagenes/WhatsApp Image 2026-08-20 at 9.33.33 AM.jpeg" alt="Corte de cabello">
+
+            <img src="./imagenes/WhatsApp Image 2026-08-14 at 5.10.04 PM.jpeg" alt="Salón de belleza">
+
+            <img src="./imagenes/WhatsApp Image 2026-08-20 at 10.40.18 AM.jpeg" alt="Peinado">
+
+            <img src="https://th.bing.com/th/id/OIP.mxPOMcQiHyiBd_vv6sXwQAHaHa?w=184&h=185&c=7&r=0&o=7&pid=1.7&rm=3">
+
+            <img src="https://th.bing.com/th/id/OIP.iuIQhgmo03-u0thY4MMk9QHaGn?w=196&h=180&c=7&r=0&o=7&pid=1.7&rm=3">
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+    <section class="contacto" id="contacto">
+
+        <div class="titulo">
+            <h2>Reserva tu cita</h2>
+        </div>
+
+        <p> colonia dos de mayo, canton la lavor , La Libertad, jayaque </p>
+
+        <p> WhatsApp: +503 7467 8077</p>
+
+        <p> Lunes - Sábado: 9:00 AM - 6:00 PM</p>
+
+        <br>
+
+        <a
+            class="btn"
+            href="https://wa.me/50374678077?text=Hola,%20quiero%20reservar%20una%20cita"
+            target="_blank">
+             Reservar por WhatsApp
+        </a>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>
+            © 2026 Felizon - Todos los derechos reservados
+        </p>
+    </footer>
+
+</body>
+</html>
+
+        
+        
+
